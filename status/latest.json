@@ -1,6 +1,6 @@
 {
- "checked": "2026-11-28T10:00:02Z",
- "date": "2026-11-28",
+ "checked": "2026-11-29T10:00:02Z",
+ "date": "2026-11-29",
  "runner": {
   "alive": false,
   "status": {
@@ -13,36 +13,14 @@
   ],
   "log": {
    "ok": true,
-   "jobs_finished_24h": 3,
-   "failed_jobs": [
-    {
-     "time": "2026-11-28T03:10:04Z",
-     "job": "20261128T0240-train",
-     "rc": 1
-    },
-    {
-     "time": "2026-11-28T03:10:11Z",
-     "job": "20261128T0310-train",
-     "rc": 1
-    }
-   ],
-   "failed_steps": [
-    {
-     "time": "2026-11-28T03:10:04Z",
-     "step": "train/train",
-     "rc": 3
-    },
-    {
-     "time": "2026-11-28T03:10:10Z",
-     "step": "train/train",
-     "rc": 3
-    }
-   ],
+   "jobs_finished_24h": 2,
+   "failed_jobs": [],
+   "failed_steps": [],
    "backoff_kinds": [],
    "limit_kills": [],
    "tree": "a18407c",
-   "last_line": "2026-11-28T09:58:18Z",
-   "failed_any": true
+   "last_line": "2026-11-29T09:58:33Z",
+   "failed_any": false
   }
  },
  "daemon": {
@@ -65,14 +43,6 @@
  "gym": {
   "ok": true,
   "daily": [
-   {
-    "written": "2026-11-22T00:00:19Z",
-    "date": "2026-11-21",
-    "segments": 16,
-    "fights": 5554,
-    "played_h": 9.7,
-    "waited_h": 14.3
-   },
    {
     "written": "2026-11-23T00:00:19Z",
     "date": "2026-11-22",
@@ -120,9 +90,17 @@
     "fights": 8521,
     "played_h": 12.6,
     "waited_h": 11.4
+   },
+   {
+    "written": "2026-11-29T00:00:24Z",
+    "date": "2026-11-28",
+    "segments": 28,
+    "fights": 13712,
+    "played_h": 19.7,
+    "waited_h": 4.3
    }
   ],
-  "daily_total": 15,
+  "daily_total": 16,
   "promoted": [
    {
     "time": "2026-11-20T19:03:29Z",
@@ -183,8 +161,8 @@
   ],
   "promotions_total": 7,
   "newest_version": 10,
-  "last_line": "2026-11-28T09:32:47Z",
-  "last_line_age_s": 1635
+  "last_line": "2026-11-29T09:48:08Z",
+  "last_line_age_s": 714
  },
  "agent": {
   "ok": true,
@@ -289,7 +267,7 @@
   "count": 15,
   "name": "2026-11-27T1904",
   "start": "2026-11-27T19:04:00Z",
-  "age_days": 0.62,
+  "age_days": 1.62,
   "generations": [
    22
   ],
@@ -299,8 +277,8 @@
  "quiet": [
   {
    "tag": "gym-loop",
-   "time": "2026-11-28T09:32:51Z",
-   "age_s": 1631,
+   "time": "2026-11-29T09:48:08Z",
+   "age_s": 714,
    "pid": 10516,
    "pid_alive": true,
    "stale": false,
@@ -315,7 +293,7 @@
  ],
  "disk": {
   "ok": true,
-  "free_gb": 1624.8,
+  "free_gb": 1624.7,
   "total_gb": 1863.0
  },
  "files": {
@@ -355,42 +333,20 @@
   {
    "level": "RED",
    "text": "the lab runner's status file cannot be read (the first line of LAB/status.txt is not in the usual form)"
-  },
-  {
-   "level": "RED",
-   "text": "a new alert file appeared: train.txt"
-  },
-  {
-   "level": "AMBER",
-   "text": "the lab runner's log shows trouble in the last day (2 job(s) ended with an error; 2 step(s) failed)"
   }
  ],
  "since": {
   "first_check": false,
-  "previous_check": "2026-11-27T10:00:02Z",
-  "new_alerts": [
-   {
-    "name": "train.txt",
-    "mtime": "2026-11-28T03:10:10Z"
-   }
-  ],
+  "previous_check": "2026-11-28T10:00:02Z",
+  "new_alerts": [],
   "alerts_gone": [],
-  "promotions": [
-   {
-    "time": "2026-11-28T02:37:41Z",
-    "candidate": "c0536",
-    "version": 10,
-    "over": 9,
-    "rule": "v5",
-    "route": "route A3, stage 2"
-   }
-  ],
+  "promotions": [],
   "judgements": [],
   "new_generation": null,
   "champion_changed": null,
-  "new_block": "2026-11-27T1904",
+  "new_block": null,
   "previous_push": {
-   "time": "2026-11-27T10:00:02Z",
+   "time": "2026-11-28T10:00:02Z",
    "status": "pushed",
    "why": ""
   }
