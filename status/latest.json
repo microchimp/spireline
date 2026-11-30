@@ -1,6 +1,6 @@
 {
- "checked": "2026-11-29T10:00:02Z",
- "date": "2026-11-29",
+ "checked": "2026-11-30T10:00:02Z",
+ "date": "2026-11-30",
  "runner": {
   "alive": false,
   "status": {
@@ -13,13 +13,13 @@
   ],
   "log": {
    "ok": true,
-   "jobs_finished_24h": 2,
+   "jobs_finished_24h": 0,
    "failed_jobs": [],
    "failed_steps": [],
    "backoff_kinds": [],
    "limit_kills": [],
    "tree": "a18407c",
-   "last_line": "2026-11-29T09:58:33Z",
+   "last_line": "2026-11-30T09:59:46Z",
    "failed_any": false
   }
  },
@@ -43,14 +43,6 @@
  "gym": {
   "ok": true,
   "daily": [
-   {
-    "written": "2026-11-23T00:00:19Z",
-    "date": "2026-11-22",
-    "segments": 31,
-    "fights": 11034,
-    "played_h": 16.0,
-    "waited_h": 8.0
-   },
    {
     "written": "2026-11-24T00:00:13Z",
     "date": "2026-11-23",
@@ -98,9 +90,17 @@
     "fights": 13712,
     "played_h": 19.7,
     "waited_h": 4.3
+   },
+   {
+    "written": "2026-11-30T00:00:20Z",
+    "date": "2026-11-29",
+    "segments": 29,
+    "fights": 14459,
+    "played_h": 21.8,
+    "waited_h": 2.2
    }
   ],
-  "daily_total": 16,
+  "daily_total": 17,
   "promoted": [
    {
     "time": "2026-11-20T19:03:29Z",
@@ -161,8 +161,8 @@
   ],
   "promotions_total": 7,
   "newest_version": 10,
-  "last_line": "2026-11-29T09:48:08Z",
-  "last_line_age_s": 714
+  "last_line": "2026-11-30T09:56:14Z",
+  "last_line_age_s": 228
  },
  "agent": {
   "ok": true,
@@ -267,7 +267,7 @@
   "count": 15,
   "name": "2026-11-27T1904",
   "start": "2026-11-27T19:04:00Z",
-  "age_days": 1.62,
+  "age_days": 2.62,
   "generations": [
    22
   ],
@@ -277,8 +277,8 @@
  "quiet": [
   {
    "tag": "gym-loop",
-   "time": "2026-11-29T09:48:08Z",
-   "age_s": 714,
+   "time": "2026-11-30T09:56:18Z",
+   "age_s": 224,
    "pid": 10516,
    "pid_alive": true,
    "stale": false,
@@ -337,7 +337,7 @@
  ],
  "since": {
   "first_check": false,
-  "previous_check": "2026-11-28T10:00:02Z",
+  "previous_check": "2026-11-29T10:00:02Z",
   "new_alerts": [],
   "alerts_gone": [],
   "promotions": [],
@@ -346,7 +346,7 @@
   "champion_changed": null,
   "new_block": null,
   "previous_push": {
-   "time": "2026-11-28T10:00:02Z",
+   "time": "2026-11-29T10:00:02Z",
    "status": "pushed",
    "why": ""
   }
