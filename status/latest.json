@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-01T03:13:50Z",
+ "checked": "2026-12-01T10:00:02Z",
  "date": "2026-12-01",
  "runner": {
   "alive": true,
   "status": {
    "ok": true,
-   "time": "2026-12-01T03:13:45Z",
-   "age_s": 5,
+   "time": "2026-12-01T09:59:51Z",
+   "age_s": 11,
    "mode": "idle",
    "job": "-",
    "job_kind": "",
    "step": null,
-   "since": "2026-12-01T02:13:56Z",
+   "since": "2026-12-01T09:32:49Z",
    "tree": "b30c19c",
    "alert_prefix": true
   },
@@ -21,7 +21,7 @@
   ],
   "log": {
    "ok": true,
-   "jobs_finished_24h": 2,
+   "jobs_finished_24h": 10,
    "failed_jobs": [],
    "failed_steps": [],
    "backoff_kinds": [],
@@ -30,10 +30,42 @@
     {
      "time": "2026-12-01T03:10:05Z",
      "job": "20261201T0213-train"
+    },
+    {
+     "time": "2026-12-01T04:13:57Z",
+     "job": "20261201T0355-train"
+    },
+    {
+     "time": "2026-12-01T04:59:32Z",
+     "job": "20261201T0459-train"
+    },
+    {
+     "time": "2026-12-01T05:45:00Z",
+     "job": "20261201T0544-train"
+    },
+    {
+     "time": "2026-12-01T06:30:38Z",
+     "job": "20261201T0630-train"
+    },
+    {
+     "time": "2026-12-01T07:16:16Z",
+     "job": "20261201T0716-train"
+    },
+    {
+     "time": "2026-12-01T08:01:48Z",
+     "job": "20261201T0801-train"
+    },
+    {
+     "time": "2026-12-01T08:47:26Z",
+     "job": "20261201T0847-train"
+    },
+    {
+     "time": "2026-12-01T09:32:59Z",
+     "job": "20261201T0932-train"
     }
    ],
    "tree": "b30c19c",
-   "last_line": "2026-12-01T03:10:06Z",
+   "last_line": "2026-12-01T09:58:10Z",
    "failed_any": false
   }
  },
@@ -175,8 +207,8 @@
   ],
   "promotions_total": 7,
   "newest_version": 10,
-  "last_line": "2026-12-01T03:10:03Z",
-  "last_line_age_s": 227
+  "last_line": "2026-12-01T09:35:27Z",
+  "last_line_age_s": 1475
  },
  "agent": {
   "ok": true,
@@ -281,18 +313,28 @@
   "count": 15,
   "name": "2026-11-27T1904",
   "start": "2026-11-27T19:04:00Z",
-  "age_days": 3.34,
+  "age_days": 3.62,
   "generations": [
    22
   ],
   "next_due": "2026-12-04T19:03:00Z",
   "overdue": false
  },
- "quiet": [],
+ "quiet": [
+  {
+   "tag": "gym-loop",
+   "time": "2026-12-01T09:35:31Z",
+   "age_s": 1471,
+   "pid": 10516,
+   "pid_alive": true,
+   "stale": false,
+   "stuck": false
+  }
+ ],
  "alerts": [
   {
    "name": "gym-plateau.txt",
-   "mtime": "2026-12-01T02:04:17Z"
+   "mtime": "2026-12-01T09:35:25Z"
   }
  ],
  "disk": {
@@ -332,12 +374,22 @@
   },
   "january": "close"
  },
- "colour": "GREEN",
- "reasons": [],
+ "colour": "RED",
+ "reasons": [
+  {
+   "level": "RED",
+   "text": "a new alert file appeared: gym-plateau.txt"
+  }
+ ],
  "since": {
   "first_check": false,
-  "previous_check": "2026-12-01T03:10:56Z",
-  "new_alerts": [],
+  "previous_check": "2026-12-01T03:13:50Z",
+  "new_alerts": [
+   {
+    "name": "gym-plateau.txt",
+    "mtime": "2026-12-01T09:35:25Z"
+   }
+  ],
   "alerts_gone": [],
   "promotions": [],
   "judgements": [],
@@ -345,7 +397,7 @@
   "champion_changed": null,
   "new_block": null,
   "previous_push": {
-   "time": "2026-12-01T03:10:56Z",
+   "time": "2026-12-01T03:13:50Z",
    "status": "pushed",
    "why": ""
   }
