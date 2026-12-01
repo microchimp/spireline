@@ -1,26 +1,46 @@
 {
- "checked": "2026-11-30T10:00:02Z",
- "date": "2026-11-30",
+ "checked": "2026-12-01T03:10:56Z",
+ "date": "2026-12-01",
  "runner": {
-  "alive": false,
+  "alive": true,
   "status": {
-   "ok": false,
-   "why": "the first line of LAB/status.txt is not in the usual form"
+   "ok": true,
+   "time": "2026-12-01T03:10:50Z",
+   "age_s": 6,
+   "mode": "idle",
+   "job": "-",
+   "job_kind": "",
+   "step": null,
+   "since": "2026-12-01T02:13:56Z",
+   "tree": "b30c19c",
+   "alert_prefix": true
   },
   "process_pids": [
-   25404,
-   30664
+   18888,
+   31512
   ],
   "log": {
    "ok": true,
-   "jobs_finished_24h": 0,
-   "failed_jobs": [],
-   "failed_steps": [],
+   "jobs_finished_24h": 2,
+   "failed_jobs": [
+    {
+     "time": "2026-12-01T03:10:05Z",
+     "job": "20261201T0213-train",
+     "rc": 1
+    }
+   ],
+   "failed_steps": [
+    {
+     "time": "2026-12-01T03:10:05Z",
+     "step": "train/train",
+     "rc": 3
+    }
+   ],
    "backoff_kinds": [],
    "limit_kills": [],
-   "tree": "a18407c",
-   "last_line": "2026-11-30T09:59:46Z",
-   "failed_any": false
+   "tree": "b30c19c",
+   "last_line": "2026-12-01T03:10:06Z",
+   "failed_any": true
   }
  },
  "daemon": {
@@ -43,14 +63,6 @@
  "gym": {
   "ok": true,
   "daily": [
-   {
-    "written": "2026-11-24T00:00:13Z",
-    "date": "2026-11-23",
-    "segments": 19,
-    "fights": 7881,
-    "played_h": 18.0,
-    "waited_h": 6.0
-   },
    {
     "written": "2026-11-25T00:00:26Z",
     "date": "2026-11-24",
@@ -98,9 +110,17 @@
     "fights": 14459,
     "played_h": 21.8,
     "waited_h": 2.2
+   },
+   {
+    "written": "2026-12-01T00:00:13Z",
+    "date": "2026-11-30",
+    "segments": 33,
+    "fights": 16393,
+    "played_h": 21.7,
+    "waited_h": 2.3
    }
   ],
-  "daily_total": 17,
+  "daily_total": 18,
   "promoted": [
    {
     "time": "2026-11-20T19:03:29Z",
@@ -161,8 +181,8 @@
   ],
   "promotions_total": 7,
   "newest_version": 10,
-  "last_line": "2026-11-30T09:56:14Z",
-  "last_line_age_s": 228
+  "last_line": "2026-12-01T03:10:03Z",
+  "last_line_age_s": 53
  },
  "agent": {
   "ok": true,
@@ -267,33 +287,23 @@
   "count": 15,
   "name": "2026-11-27T1904",
   "start": "2026-11-27T19:04:00Z",
-  "age_days": 2.62,
+  "age_days": 3.34,
   "generations": [
    22
   ],
   "next_due": "2026-12-04T19:03:00Z",
   "overdue": false
  },
- "quiet": [
-  {
-   "tag": "gym-loop",
-   "time": "2026-11-30T09:56:18Z",
-   "age_s": 224,
-   "pid": 10516,
-   "pid_alive": true,
-   "stale": false,
-   "stuck": false
-  }
- ],
+ "quiet": [],
  "alerts": [
   {
-   "name": "train.txt",
-   "mtime": "2026-11-28T03:10:10Z"
+   "name": "gym-plateau.txt",
+   "mtime": "2026-12-01T02:04:17Z"
   }
  ],
  "disk": {
   "ok": true,
-  "free_gb": 1624.7,
+  "free_gb": 1624.6,
   "total_gb": 1863.0
  },
  "files": {
@@ -332,21 +342,32 @@
  "reasons": [
   {
    "level": "RED",
-   "text": "the lab runner's status file cannot be read (the first line of LAB/status.txt is not in the usual form)"
+   "text": "a new alert file appeared: gym-plateau.txt"
+  },
+  {
+   "level": "AMBER",
+   "text": "the lab runner's log shows trouble in the last day (1 job(s) ended with an error; 1 step(s) failed)"
   }
  ],
  "since": {
   "first_check": false,
-  "previous_check": "2026-11-29T10:00:02Z",
-  "new_alerts": [],
-  "alerts_gone": [],
+  "previous_check": "2026-11-30T10:00:02Z",
+  "new_alerts": [
+   {
+    "name": "gym-plateau.txt",
+    "mtime": "2026-12-01T02:04:17Z"
+   }
+  ],
+  "alerts_gone": [
+   "train.txt"
+  ],
   "promotions": [],
   "judgements": [],
   "new_generation": null,
   "champion_changed": null,
   "new_block": null,
   "previous_push": {
-   "time": "2026-11-29T10:00:02Z",
+   "time": "2026-11-30T10:00:02Z",
    "status": "pushed",
    "why": ""
   }
