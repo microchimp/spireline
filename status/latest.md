@@ -1,15 +1,12 @@
-# Spireline status: RED (2026-12-01 03:10Z)
+# Spireline status: GREEN (2026-12-01 03:13Z)
 
 Written by the daily health check from the machine's own files. It plays nothing: it reads, restarts the practice loop if that is down, and publishes this page.
 
-**In short.** RED: something needs attention.
+**In short.** GREEN: everything is running and nothing needs attention.
 
-- RED: a new alert file appeared: gym-plateau.txt
-- AMBER: the lab runner's log shows trouble in the last day (1 job(s) ended with an error; 1 step(s) failed)
+**The lab runner** (the scheduler that runs the judge and the weekly test) is working: it last reported under two minutes ago and is idle. In the last day it finished 2 jobs; none failed. 1 judgement(s) were paused by the practice loop's night window (03:10 to 03:45Z) and taken up again 45 minutes later; that is a pause, not a failure.
 
-**The lab runner** (the scheduler that runs the judge and the weekly test) is working: it last reported under two minutes ago and is idle. In the last day it finished 2 jobs; trouble: 1 ended with an error, 1 steps failed, 0 kinds are backing off, 0 were killed at their time limit.
-
-**The practice loop** (the loop that plays fights to train the fighter) is running (since 2026-11-21 13:53Z). Its newest daily summary, for 2026-11-30, says it played 16,393 fights: 21.7 hours playing, 2.3 hours waiting (it waits while the judge or the weekly test holds the machine). Its log last wrote under two minutes ago. 7 fighter versions have been promoted in all; the newest is v10 (2026-11-28).
+**The practice loop** (the loop that plays fights to train the fighter) is running (since 2026-11-21 13:53Z). Its newest daily summary, for 2026-11-30, says it played 16,393 fights: 21.7 hours playing, 2.3 hours waiting (it waits while the judge or the weekly test holds the machine). Its log last wrote 4 minutes ago. 7 fighter versions have been promoted in all; the newest is v10 (2026-11-28).
 
 **The whole-run judge** (the test that decides whether a new fighter is kept) has the champion at generation 22 (promoted 2026-11-25); the newest generation folder is gen23. It has finished 52 judgements in all; the last, on 2026-11-27, was rejected for candidate-fight-v9 on 800 paired runs.
 
@@ -23,9 +20,8 @@ Written by the daily health check from the machine's own files. It plays nothing
 
 ## Since the last check
 
-Since the check of 2026-11-30 10:00Z:
-- New alert: gym-plateau.txt.
-- Alert cleared: train.txt.
+Since the check of 2026-12-01 03:10Z:
+- Nothing new.
 
 ## Repairs
 
@@ -35,18 +31,19 @@ Since the check of 2026-11-30 10:00Z:
 
 | figure | value |
 | --- | --- |
-| colour | RED |
-| checked | 2026-12-01 03:10Z |
-| runner status age (s) | 6 |
+| colour | GREEN |
+| checked | 2026-12-01 03:13Z |
+| runner status age (s) | 5 |
 | runner processes | 2 |
 | runner job now | - (None) |
 | jobs finished, last 24 h | 2 |
-| failed jobs / steps, last 24 h | 1 / 1 |
+| failed jobs / steps, last 24 h | 0 / 0 |
+| paused for the night window, last 24 h | 1 |
 | kinds backing off | none |
 | last tree checked out | b30c19c |
 | practice loop processes | 2 |
 | practice loop running since | 2026-11-21 13:53Z |
-| practice loop log age (s) | 53 |
+| practice loop log age (s) | 227 |
 | newest daily summary | 2026-11-30: 16393 fights, 21.7 h played, 2.3 h waited |
 | fighters promoted in all | 7 |
 | newest fighter version | 10 |

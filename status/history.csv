@@ -5,4 +5,4 @@ date,colour,runner_alive,daemon_alive,fights_last_day,promotions_total,newest_ge
 2026-11-28,RED,no,yes,8521,7,23,2026-11-27T1904,27.7,23.4,1624.8,none
 2026-11-29,RED,no,yes,13712,7,23,2026-11-27T1904,27.7,23.4,1624.7,none
 2026-11-30,RED,no,yes,14459,7,23,2026-11-27T1904,27.7,23.4,1624.7,none
-2026-12-01,RED,yes,yes,16393,7,23,2026-11-27T1904,27.7,23.4,1624.6,none
+2026-12-01,GREEN,yes,yes,16393,7,23,2026-11-27T1904,27.7,23.4,1624.6,none
