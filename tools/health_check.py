@@ -84,6 +84,7 @@ ISO = r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"
 ISO_RE = re.compile(ISO)
 LOG_LINE_RE = re.compile(rf"^({ISO}) (.*)$")
 STATUS_RE = re.compile(rf"^({ISO})\s+(\S+)\s*(.*)$")
+ALERT_PREFIX_RE = re.compile(r"^ALERT [^|]*\(LAB/alerts\)\s*\|\s*")  # the runner puts the standing alerts before the status line (tools/lab/alerts.py status_prefix)
 JOB_FINISHED_RE = re.compile(r"^job (\S+) finished rc=(-?\d+)")
 BACKOFF_RE = re.compile(r"^(\S+): not runnable \(backing off")
 LIMIT_RE = re.compile(r"killed (?:at|after) (?:its |the )?(\d+)s limit")
@@ -307,6 +308,7 @@ def read_status(env: Env, now: datetime) -> dict[str, Any]:
         first = lines[0] if lines else ""
     except OSError:
         return {"ok": False, "why": "LAB/status.txt cannot be read"}
+    first, n = ALERT_PREFIX_RE.subn("", first, count=1)  # 2026-11-28 to 30: the page read the runner as unreadable for three days over this prefix
     m = STATUS_RE.match(first)
     if not m:
         return {"ok": False, "why": "the first line of LAB/status.txt is not in the usual form"}
@@ -315,7 +317,7 @@ def read_status(env: Env, now: datetime) -> dict[str, Any]:
     job = kv.get("job")
     return {"ok": True, "time": m.group(1), "age_s": round((now - t).total_seconds()) if t else None, "mode": m.group(2),
             "job": job, "job_kind": job.split("-", 1)[1] if job and "-" in job else None, "step": kv.get("step"),
-            "since": kv.get("since"), "tree": kv.get("tree")}
+            "since": kv.get("since"), "tree": kv.get("tree"), "alert_prefix": bool(n)}
 
 
 def read_runner_log(env: Env, now: datetime, status: dict[str, Any]) -> dict[str, Any]:

@@ -172,6 +172,10 @@ def test_status_first_line_gives_age_mode_and_job_kind(tmp_path):
     env = make_root(tmp_path)
     s = hc.read_status(env, NOW)
     assert s["ok"] and s["age_s"] == 120 and s["mode"] == "running" and s["job_kind"] == "train" and s["tree"] == "9432e74"
+    write(env.lab / "status.txt", f"ALERT train (LAB/alerts) | {Z(NOW - timedelta(seconds=90))} idle job=- since=2026-11-29T04:21:11Z tree=a18407c "
+          "jobs_done=1448 | other_cpu=0%/120s\n")  # while an alert stands the runner puts it before the line (2026-11-28 to 30: read as unreadable)
+    s = hc.read_status(env, NOW)
+    assert s["ok"] and s["age_s"] == 90 and s["mode"] == "idle" and s["tree"] == "a18407c" and s["alert_prefix"] is True
     write(env.lab / "status.txt", "garbage\n")
     assert hc.read_status(env, NOW)["ok"] is False
     (env.lab / "status.txt").unlink()
