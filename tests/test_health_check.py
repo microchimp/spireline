@@ -196,6 +196,14 @@ def test_runner_log_counts_only_the_last_24_hours_and_the_failure_vocabulary(tmp
     rl = hc.read_runner_log(env, NOW, st)
     assert [j["rc"] for j in rl["failed_jobs"]] == [1] and rl["failed_steps"][0]["step"] == "score-real/score-real"
     assert rl["backoff_kinds"] == ["score-real"] and len(rl["limit_kills"]) == 1 and rl["failed_any"] is True
+    with open(env.lab / "runner.log", "a", encoding="utf-8") as fh:  # a judgement stopped by the night window (rc 3): a pause, not a failure (2026-12-01)
+        fh.write("2026-11-25T09:10:05Z train/train: rc=3 in 3369.2s cpu=20082.2s out=? (FAILED)\n"
+                 "2026-11-25T09:10:05Z train: 20261125T0813-train stopped to resume (its command exited 3: the work on disk is kept); not a failure, tried again from 2026-11-25T09:55:05Z\n"
+                 "2026-11-25T09:10:05Z job 20261125T0813-train finished rc=1\n"
+                 "2026-11-25T09:10:06Z train: not runnable (stopped to resume (the work on disk is kept); tried again from 2026-11-25T09:55:05Z)\n")
+    rl = hc.read_runner_log(env, NOW, st)
+    assert [j["job"] for j in rl["paused_jobs"]] == ["20261125T0813-train"] and rl["jobs_finished_24h"] == 3
+    assert [j["rc"] for j in rl["failed_jobs"]] == [1] and len(rl["failed_steps"]) == 1 and rl["backoff_kinds"] == ["score-real"]
 
 
 def test_quiet_lines_stuck_judge_and_stale_pid(tmp_path):

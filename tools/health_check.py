@@ -89,6 +89,7 @@ JOB_FINISHED_RE = re.compile(r"^job (\S+) finished rc=(-?\d+)")
 BACKOFF_RE = re.compile(r"^(\S+): not runnable \(backing off")
 LIMIT_RE = re.compile(r"killed (?:at|after) (?:its |the )?(\d+)s limit")
 STEP_FAILED_RE = re.compile(r"^(\S+): rc=(-?\d+) .*\(FAILED\)\s*$")
+RESUME_RE = re.compile(r"^(\S+): (\S+) stopped to resume")  # the runner's line for a job whose command exited 3 (stopped for the night window, resumed 45 min later): a pause, not a failure
 TREE_RE = re.compile(r"main moved to ([0-9a-f]{7,40})")
 DAILY_RE = re.compile(rf"^({ISO}) daily (\d{{4}}-\d\d-\d\d): (\d+) segments, (\d+) fights played; played ([\d.]+) h.*?waited ([\d.]+) h")
 PROMOTED_RE = re.compile(rf"^({ISO}) promoted (c\d+) as v(\d+) over v(\d+) by rule (\S+)(?: \(([^)]*)\))?")
@@ -330,7 +331,15 @@ def read_runner_log(env: Env, now: datetime, status: dict[str, Any]) -> dict[str
         return {"ok": False, "why": "LAB/runner.log cannot be read"}
     since = now - timedelta(hours=24)
     out: dict[str, Any] = {"ok": True, "jobs_finished_24h": 0, "failed_jobs": [], "failed_steps": [], "backoff_kinds": [],
-                           "limit_kills": [], "tree": None, "last_line": None}
+                           "limit_kills": [], "paused_jobs": [], "tree": None, "last_line": None}
+    resumed: dict[str, datetime] = {}  # job -> the time of its "stopped to resume" line (its finished rc=1 and its rc=3 step are a pause, not trouble)
+    for line in text.splitlines():
+        m = LOG_LINE_RE.match(line)
+        rm = RESUME_RE.match(m.group(2)) if m else None
+        if rm:
+            rt = parse_iso(m.group(1))
+            if rt is not None:
+                resumed[rm.group(2)] = rt
     for line in text.splitlines():
         m = LOG_LINE_RE.match(line)
         if not m:
@@ -347,10 +356,15 @@ def read_runner_log(env: Env, now: datetime, status: dict[str, Any]) -> dict[str
         if jm:
             out["jobs_finished_24h"] += 1
             if int(jm.group(2)) != 0:
-                out["failed_jobs"].append({"time": m.group(1), "job": jm.group(1), "rc": int(jm.group(2))})
+                if jm.group(1) in resumed:
+                    out["paused_jobs"].append({"time": m.group(1), "job": jm.group(1)})
+                else:
+                    out["failed_jobs"].append({"time": m.group(1), "job": jm.group(1), "rc": int(jm.group(2))})
             continue
         sm = STEP_FAILED_RE.match(body)
         if sm:
+            if int(sm.group(2)) == 3 and any(abs((t - rt).total_seconds()) <= 5 for rt in resumed.values()):
+                continue  # the rc=3 step of a job that stopped to resume (logged in the same second)
             out["failed_steps"].append({"time": m.group(1), "step": sm.group(1), "rc": int(sm.group(2))})
             continue
         bm = BACKOFF_RE.match(body)
@@ -787,6 +801,9 @@ def paragraphs(fig: dict[str, Any], since: dict[str, Any], now: datetime) -> lis
     if rl.get("ok"):
         txt += f" In the last day it finished {rl['jobs_finished_24h']} jobs" + ("; none failed." if not rl["failed_any"] else
                f"; trouble: {len(rl['failed_jobs'])} ended with an error, {len(rl['failed_steps'])} steps failed, {len(rl['backoff_kinds'])} kinds are backing off, {len(rl['limit_kills'])} were killed at their time limit.")
+        if rl.get("paused_jobs"):
+            txt += (f" {len(rl['paused_jobs'])} judgement(s) were paused by the practice loop's night window (03:10 to 03:45Z) and taken up again 45 minutes later; "
+                    "that is a pause, not a failure.")
     P.append(txt)
     # the practice loop
     if d["alive"]:
@@ -911,6 +928,7 @@ def raw_rows(fig: dict[str, Any], colour: str) -> list[tuple[str, str]]:
         ("runner job now", f"{st.get('job')} ({st.get('step')})" if st.get("ok") else "unknown"),
         ("jobs finished, last 24 h", str(rl.get("jobs_finished_24h")) if rl.get("ok") else "unknown"),
         ("failed jobs / steps, last 24 h", f"{len(rl.get('failed_jobs', []))} / {len(rl.get('failed_steps', []))}" if rl.get("ok") else "unknown"),
+        ("paused for the night window, last 24 h", str(len(rl.get("paused_jobs", []))) if rl.get("ok") else "unknown"),
         ("kinds backing off", ", ".join(rl.get("backoff_kinds", [])) or "none"), ("last tree checked out", str(rl.get("tree"))),
         ("practice loop processes", str(len(d["pids"]))), ("practice loop running since", stamp(d["started"]) if d["started"] else "n/a"),
         ("practice loop log age (s)", str(g.get("last_line_age_s"))),
