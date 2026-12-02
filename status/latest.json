@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-01T10:00:02Z",
- "date": "2026-12-01",
+ "checked": "2026-12-02T10:00:02Z",
+ "date": "2026-12-02",
  "runner": {
   "alive": true,
   "status": {
    "ok": true,
-   "time": "2026-12-01T09:59:51Z",
-   "age_s": 11,
+   "time": "2026-12-02T09:59:59Z",
+   "age_s": 3,
    "mode": "idle",
    "job": "-",
    "job_kind": "",
    "step": null,
-   "since": "2026-12-01T09:32:49Z",
+   "since": "2026-12-02T09:52:04Z",
    "tree": "b30c19c",
    "alert_prefix": true
   },
@@ -21,51 +21,143 @@
   ],
   "log": {
    "ok": true,
-   "jobs_finished_24h": 10,
+   "jobs_finished_24h": 32,
    "failed_jobs": [],
    "failed_steps": [],
    "backoff_kinds": [],
    "limit_kills": [],
    "paused_jobs": [
     {
-     "time": "2026-12-01T03:10:05Z",
-     "job": "20261201T0213-train"
+     "time": "2026-12-01T10:18:32Z",
+     "job": "20261201T1018-train"
     },
     {
-     "time": "2026-12-01T04:13:57Z",
-     "job": "20261201T0355-train"
+     "time": "2026-12-01T11:04:07Z",
+     "job": "20261201T1103-train"
     },
     {
-     "time": "2026-12-01T04:59:32Z",
-     "job": "20261201T0459-train"
+     "time": "2026-12-01T11:49:39Z",
+     "job": "20261201T1149-train"
     },
     {
-     "time": "2026-12-01T05:45:00Z",
-     "job": "20261201T0544-train"
+     "time": "2026-12-01T12:35:07Z",
+     "job": "20261201T1234-train"
     },
     {
-     "time": "2026-12-01T06:30:38Z",
-     "job": "20261201T0630-train"
+     "time": "2026-12-01T13:20:42Z",
+     "job": "20261201T1320-train"
     },
     {
-     "time": "2026-12-01T07:16:16Z",
-     "job": "20261201T0716-train"
+     "time": "2026-12-01T14:06:13Z",
+     "job": "20261201T1406-train"
     },
     {
-     "time": "2026-12-01T08:01:48Z",
-     "job": "20261201T0801-train"
+     "time": "2026-12-01T14:51:49Z",
+     "job": "20261201T1451-train"
     },
     {
-     "time": "2026-12-01T08:47:26Z",
-     "job": "20261201T0847-train"
+     "time": "2026-12-01T15:37:25Z",
+     "job": "20261201T1537-train"
     },
     {
-     "time": "2026-12-01T09:32:59Z",
-     "job": "20261201T0932-train"
+     "time": "2026-12-01T16:23:10Z",
+     "job": "20261201T1622-train"
+    },
+    {
+     "time": "2026-12-01T17:08:50Z",
+     "job": "20261201T1708-train"
+    },
+    {
+     "time": "2026-12-01T17:54:23Z",
+     "job": "20261201T1754-train"
+    },
+    {
+     "time": "2026-12-01T18:40:05Z",
+     "job": "20261201T1839-train"
+    },
+    {
+     "time": "2026-12-01T19:25:40Z",
+     "job": "20261201T1925-train"
+    },
+    {
+     "time": "2026-12-01T20:11:10Z",
+     "job": "20261201T2010-train"
+    },
+    {
+     "time": "2026-12-01T20:56:45Z",
+     "job": "20261201T2056-train"
+    },
+    {
+     "time": "2026-12-01T21:42:23Z",
+     "job": "20261201T2142-train"
+    },
+    {
+     "time": "2026-12-01T22:28:00Z",
+     "job": "20261201T2227-train"
+    },
+    {
+     "time": "2026-12-01T23:13:30Z",
+     "job": "20261201T2313-train"
+    },
+    {
+     "time": "2026-12-01T23:59:03Z",
+     "job": "20261201T2358-train"
+    },
+    {
+     "time": "2026-12-02T00:44:32Z",
+     "job": "20261202T0044-train"
+    },
+    {
+     "time": "2026-12-02T01:30:08Z",
+     "job": "20261202T0129-train"
+    },
+    {
+     "time": "2026-12-02T02:15:40Z",
+     "job": "20261202T0215-train"
+    },
+    {
+     "time": "2026-12-02T03:01:26Z",
+     "job": "20261202T0301-train"
+    },
+    {
+     "time": "2026-12-02T03:47:17Z",
+     "job": "20261202T0347-train"
+    },
+    {
+     "time": "2026-12-02T04:32:53Z",
+     "job": "20261202T0432-train"
+    },
+    {
+     "time": "2026-12-02T05:18:25Z",
+     "job": "20261202T0518-train"
+    },
+    {
+     "time": "2026-12-02T06:04:06Z",
+     "job": "20261202T0603-train"
+    },
+    {
+     "time": "2026-12-02T06:49:41Z",
+     "job": "20261202T0649-train"
+    },
+    {
+     "time": "2026-12-02T07:35:16Z",
+     "job": "20261202T0735-train"
+    },
+    {
+     "time": "2026-12-02T08:20:59Z",
+     "job": "20261202T0820-train"
+    },
+    {
+     "time": "2026-12-02T09:06:44Z",
+     "job": "20261202T0906-train"
+    },
+    {
+     "time": "2026-12-02T09:52:13Z",
+     "job": "20261202T0952-train"
     }
    ],
    "tree": "b30c19c",
-   "last_line": "2026-12-01T09:58:10Z",
+   "last_line": "2026-12-02T09:57:18Z",
    "failed_any": false
   }
  },
@@ -89,14 +181,6 @@
  "gym": {
   "ok": true,
   "daily": [
-   {
-    "written": "2026-11-25T00:00:26Z",
-    "date": "2026-11-24",
-    "segments": 31,
-    "fights": 13428,
-    "played_h": 19.7,
-    "waited_h": 4.3
-   },
    {
     "written": "2026-11-26T00:00:16Z",
     "date": "2026-11-25",
@@ -144,9 +228,17 @@
     "fights": 16393,
     "played_h": 21.7,
     "waited_h": 2.3
+   },
+   {
+    "written": "2026-12-02T00:00:13Z",
+    "date": "2026-12-01",
+    "segments": 40,
+    "fights": 12273,
+    "played_h": 19.9,
+    "waited_h": 4.1
    }
   ],
-  "daily_total": 18,
+  "daily_total": 19,
   "promoted": [
    {
     "time": "2026-11-20T19:03:29Z",
@@ -207,8 +299,8 @@
   ],
   "promotions_total": 7,
   "newest_version": 10,
-  "last_line": "2026-12-01T09:35:27Z",
-  "last_line_age_s": 1475
+  "last_line": "2026-12-02T09:54:41Z",
+  "last_line_age_s": 321
  },
  "agent": {
   "ok": true,
@@ -313,7 +405,7 @@
   "count": 15,
   "name": "2026-11-27T1904",
   "start": "2026-11-27T19:04:00Z",
-  "age_days": 3.62,
+  "age_days": 4.62,
   "generations": [
    22
   ],
@@ -323,8 +415,8 @@
  "quiet": [
   {
    "tag": "gym-loop",
-   "time": "2026-12-01T09:35:31Z",
-   "age_s": 1471,
+   "time": "2026-12-02T09:54:44Z",
+   "age_s": 318,
    "pid": 10516,
    "pid_alive": true,
    "stale": false,
@@ -334,12 +426,12 @@
  "alerts": [
   {
    "name": "gym-plateau.txt",
-   "mtime": "2026-12-01T09:35:25Z"
+   "mtime": "2026-12-02T09:54:38Z"
   }
  ],
  "disk": {
   "ok": true,
-  "free_gb": 1624.6,
+  "free_gb": 1624.5,
   "total_gb": 1863.0
  },
  "files": {
@@ -383,11 +475,11 @@
  ],
  "since": {
   "first_check": false,
-  "previous_check": "2026-12-01T03:13:50Z",
+  "previous_check": "2026-12-01T10:00:02Z",
   "new_alerts": [
    {
     "name": "gym-plateau.txt",
-    "mtime": "2026-12-01T09:35:25Z"
+    "mtime": "2026-12-02T09:54:38Z"
    }
   ],
   "alerts_gone": [],
@@ -397,7 +489,7 @@
   "champion_changed": null,
   "new_block": null,
   "previous_push": {
-   "time": "2026-12-01T03:13:50Z",
+   "time": "2026-12-01T10:00:02Z",
    "status": "pushed",
    "why": ""
   }
