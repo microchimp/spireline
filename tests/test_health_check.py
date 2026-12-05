@@ -395,8 +395,13 @@ def test_red_for_a_new_alert_file_and_only_a_new_one(tmp_path):
     res = run(env, now=NOW + timedelta(minutes=10))
     assert res["colour"] == "RED" and any("new alert file appeared: timeouts.txt" in r["text"] for r in res["figures"]["reasons"])
     assert "New alert: timeouts.txt" in res["markdown"]
-    res = run(env, now=NOW + timedelta(minutes=20))  # seen already: still open, not new
-    assert res["colour"] == "GREEN" and "timeouts.txt" in res["markdown"]
+    res = run(env, now=NOW + timedelta(minutes=20))  # seen already: still open, not new: AMBER
+    assert res["colour"] == "AMBER" and "timeouts.txt" in res["markdown"]
+    assert any("an alert still stands: timeouts.txt" in r["text"] for r in res["figures"]["reasons"])
+    write(env.lab / "alerts" / "timeouts.txt", "rewritten with fresh figures\n")  # the practice loop rewrites gym-plateau.txt daily (2026-12-01 to 12-04: RED every day)
+    os.utime(env.lab / "alerts" / "timeouts.txt", ((NOW + timedelta(minutes=25)).timestamp(),) * 2)
+    res = run(env, now=NOW + timedelta(minutes=27))
+    assert res["colour"] == "AMBER" and "New alert" not in res["markdown"]
     (env.lab / "alerts" / "timeouts.txt").unlink()
     assert "Alert cleared: timeouts.txt" in run(env, now=NOW + timedelta(minutes=30))["markdown"]
 

@@ -14,8 +14,9 @@ nothing and touches no network except `git fetch` and `git push` of its own thre
 and a log under <root>/logs/health (not in the repo). The practice loop is restarted through the scheduled task "Spireline gym daemon"
 when it is absent (never from this process). Colours: RED when the runner has been silent two hours, the practice loop is down and
 could not be started, disk is under 100 GB, a judge job is stuck, the newest weekly real-game test is over 10 days old, or an alert
-file is new; AMBER for a failed job in the last day, a stale QUIET line, a test over 8 days old, a restart by this check, a stop on
-purpose (referee/health/STOP), a PAUSE or HALT file, an unreadable process list or a silent practice-loop log; else GREEN.
+file is new (the previous check did not list it; a file rewritten with fresh figures is not new); AMBER for an alert file that
+stands, a failed job in the last day, a stale QUIET line, a test over 8 days old, a restart by this check, a stop on purpose
+(referee/health/STOP), a PAUSE or HALT file, an unreadable process list or a silent practice-loop log; else GREEN.
 
 Everything written passes through tools/landing_evidence.scrub, so no home folder, user name or host name reaches a file.
 """
@@ -644,7 +645,9 @@ def since_last(fig: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
     prev_t = state.get("checked") or ""
     prev_alerts = state.get("alerts") or {}
     alerts = fig["alerts"]
-    new_alerts = [a for a in alerts if a["name"] not in prev_alerts or (prev_t and a["mtime"] > prev_t)]
+    # new = not listed by the previous check. Not "changed since": the practice loop rewrites gym-plateau.txt with fresh figures every day,
+    # and the page was RED four days running (2026-12-01 to 12-04) for one standing alert
+    new_alerts = [a for a in alerts if a["name"] not in prev_alerts]
     gone = sorted(n for n in prev_alerts if n not in {a["name"] for a in alerts})
     gym, agent, blocks = fig["gym"], fig["agent"], fig["blocks"]
     promoted = [p for p in gym.get("promoted", []) if first or p["time"] > prev_t]
@@ -723,6 +726,10 @@ def decide(fig: dict[str, Any], since: dict[str, Any]) -> tuple[str, list[tuple[
         R.append(("RED", f"the newest weekly real-game test began {b['age_days']:.1f} days ago (the limit is {BLOCK_RED_DAYS:.0f})"))
     for a in since["new_alerts"]:
         R.append(("RED", f"a new alert file appeared: {a['name']}"))
+    standing = [a["name"] for a in fig["alerts"] if a not in since["new_alerts"]]
+    if standing:
+        R.append(("AMBER", "an alert still stands: " + ", ".join(standing) + " (see Open alerts below; a file is removed by hand after reading it, "
+                  "except gym-plateau.txt, which the practice loop removes itself at its next promotion)"))
     rl = r["log"]
     if rl.get("ok") and rl.get("failed_any"):
         bits = []
