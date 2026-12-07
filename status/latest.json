@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-06T10:00:02Z",
- "date": "2026-12-06",
+ "checked": "2026-12-07T10:00:02Z",
+ "date": "2026-12-07",
  "runner": {
   "alive": true,
   "status": {
    "ok": true,
-   "time": "2026-12-06T09:59:55Z",
-   "age_s": 7,
+   "time": "2026-12-07T10:00:00Z",
+   "age_s": 2,
    "mode": "idle",
    "job": "-",
    "job_kind": "",
@@ -21,14 +21,14 @@
   ],
   "log": {
    "ok": true,
-   "jobs_finished_24h": 2,
+   "jobs_finished_24h": 0,
    "failed_jobs": [],
    "failed_steps": [],
    "backoff_kinds": [],
    "limit_kills": [],
    "paused_jobs": [],
    "tree": "2ed62ee",
-   "last_line": "2026-12-06T09:57:09Z",
+   "last_line": "2026-12-07T10:00:00Z",
    "failed_any": false
   }
  },
@@ -52,14 +52,6 @@
  "gym": {
   "ok": true,
   "daily": [
-   {
-    "written": "2026-11-30T00:00:20Z",
-    "date": "2026-11-29",
-    "segments": 29,
-    "fights": 14459,
-    "played_h": 21.8,
-    "waited_h": 2.2
-   },
    {
     "written": "2026-12-01T00:00:13Z",
     "date": "2026-11-30",
@@ -107,9 +99,17 @@
     "fights": 14675,
     "played_h": 19.1,
     "waited_h": 4.9
+   },
+   {
+    "written": "2026-12-07T00:00:12Z",
+    "date": "2026-12-06",
+    "segments": 26,
+    "fights": 14194,
+    "played_h": 22.0,
+    "waited_h": 2.0
    }
   ],
-  "daily_total": 23,
+  "daily_total": 24,
   "promoted": [
    {
     "time": "2026-11-20T19:03:29Z",
@@ -170,8 +170,8 @@
   ],
   "promotions_total": 7,
   "newest_version": 10,
-  "last_line": "2026-12-06T09:56:40Z",
-  "last_line_age_s": 202
+  "last_line": "2026-12-07T09:57:25Z",
+  "last_line_age_s": 157
  },
  "agent": {
   "ok": true,
@@ -276,7 +276,7 @@
   "count": 16,
   "name": "2026-12-04T1906",
   "start": "2026-12-04T19:06:00Z",
-  "age_days": 1.62,
+  "age_days": 2.62,
   "generations": [
    22
   ],
@@ -286,8 +286,8 @@
  "quiet": [
   {
    "tag": "gym-loop",
-   "time": "2026-12-06T09:56:40Z",
-   "age_s": 202,
+   "time": "2026-12-07T09:45:54Z",
+   "age_s": 848,
    "pid": 10516,
    "pid_alive": true,
    "stale": false,
@@ -297,12 +297,12 @@
  "alerts": [
   {
    "name": "gym-plateau.txt",
-   "mtime": "2026-12-06T09:32:03Z"
+   "mtime": "2026-12-07T09:45:47Z"
   }
  ],
  "disk": {
   "ok": true,
-  "free_gb": 1624.2,
+  "free_gb": 1624.1,
   "total_gb": 1863.0
  },
  "files": {
@@ -346,7 +346,7 @@
  ],
  "since": {
   "first_check": false,
-  "previous_check": "2026-12-05T10:00:02Z",
+  "previous_check": "2026-12-06T10:00:02Z",
   "new_alerts": [],
   "alerts_gone": [],
   "promotions": [],
@@ -355,7 +355,7 @@
   "champion_changed": null,
   "new_block": null,
   "previous_push": {
-   "time": "2026-12-05T10:00:02Z",
+   "time": "2026-12-06T10:00:02Z",
    "status": "pushed",
    "why": ""
   }
