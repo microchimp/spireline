@@ -13,14 +13,14 @@ end-to-end RL. The decisions so far are in `docs/DECISIONS.md`; the design is `d
 current simulator plan is `docs/SIMULATOR.md`. The simulator is the public repository
 [`microchimp/spireline-sim`](https://github.com/microchimp/spireline-sim) (MIT), since 2026-11-25.
 
-**Status (2026-11-25): paused; the machine runs unattended (D69, D70).** Read
+**Status (2026-12-08): closed (D71); nothing runs. Paused lights-out from 2026-11-25 (D69, D70).** Read
 [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md) first: what was built, what was measured, why it fell
 short, what a continuer would do first. In short: the player is at or above the average human until
 Act 3 and a hundred times below at the end (2 wins in 2,000 real runs; first Act 3 boss passed in
 26.2 +-5.4 of 100 fights it finished itself, humans about 70). The simulator fork, the learning
-machine, the lab, the referee and the trained champion are published. The daily status of the
+machine, the lab, the referee and the trained champion are published. The last status page of the
 unattended machine is [status/latest.md](status/latest.md); [docs/LIGHTS_OUT.md](docs/LIGHTS_OUT.md)
-says how it runs and how to read the January decision. The rest of this README describes the
+says what ran, how it was stopped (2026-12-08) and how to start it again. The rest of this README describes the
 October 2026 layout of this repository and still holds for the parts it names.
 
 ## Disclaimer

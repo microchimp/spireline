@@ -4,6 +4,8 @@ Written 2026-11-25 (D69/D70). The owner decided to run the machine for weeks wit
 to read how it is doing, how to stop it, and how to read the one decision in January. The code is `tools/health_check.py`; its tests are
 `tests/test_health_check.py`.
 
+**Closed 2026-12-08 (D71).** The owner closed the project. The files `referee/health/STOP` and `referee/lab/HALT` exist, the practice loop and the lab runner are stopped, the three tasks below are disabled and the weekly cloud routine is disabled. Nothing runs and `status/latest.md` is no longer rewritten. To start again, follow "How to stop everything" in reverse and re-enable the routine at https://claude.ai/code/routines.
+
 ## What runs
 
 | What | How it starts | What it does |
